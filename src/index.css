@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* KrishiQuest Design System - Agricultural theme with green color palette */
+
+@layer base {
+  :root {
+    /* Primary agricultural green theme */
+    --background: 120 20% 98%;
+    --foreground: 140 10% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 140 10% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 140 10% 15%;
+
+    /* Main brand colors - agricultural greens */
+    --primary: 142 70% 45%;
+    --primary-foreground: 0 0% 98%;
+    --primary-light: 142 60% 55%;
+    --primary-dark: 142 80% 35%;
+
+    /* Secondary earthy tones */
+    --secondary: 120 15% 96%;
+    --secondary-foreground: 140 10% 25%;
+
+    --muted: 120 15% 96%;
+    --muted-foreground: 140 8% 46%;
+
+    --accent: 45 85% 88%;
+    --accent-foreground: 45 85% 25%;
+
+    /* Status colors for farming */
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 98%;
+    --warning: 45 85% 55%;
+    --warning-foreground: 45 85% 15%;
+    --error: 0 70% 55%;
+    --error-foreground: 0 0% 98%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 120 15% 88%;
+    --input: 120 15% 92%;
+    --ring: 142 70% 45%;
+
+    --radius: 0.75rem;
+
+    /* Custom farming gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(142 70% 45%), hsl(142 60% 55%));
+    --gradient-earth: linear-gradient(135deg, hsl(30 40% 60%), hsl(45 50% 70%));
+    --gradient-sky: linear-gradient(135deg, hsl(200 80% 85%), hsl(220 70% 90%));
+    
+    /* Field game colors */
+    --soil-brown: 30 40% 60%;
+    --crop-green: 142 60% 50%;
+    --water-blue: 200 80% 70%;
+    
+    /* Shadows and effects */
+    --shadow-soft: 0 2px 10px hsl(142 20% 85%);
+    --shadow-card: 0 4px 20px hsl(142 15% 88%);
+    --shadow-elevated: 0 8px 30px hsl(142 10% 85%);
+
+    /* Animation variables */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* Farming app specific components */
+  .farming-card {
+    @apply bg-card rounded-lg shadow-[var(--shadow-card)] border border-border p-6 transition-[var(--transition-smooth)] hover:shadow-[var(--shadow-elevated)];
+  }
+  
+  .status-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+  }
+  
+  .status-upcoming {
+    @apply bg-blue-100 text-blue-800;
+  }
+  
+  .status-current {
+    @apply bg-green-100 text-green-800;
+  }
+  
+  .status-completed {
+    @apply bg-gray-100 text-gray-600;
+  }
+  
+  .farming-button {
+    @apply bg-[var(--gradient-primary)] text-primary-foreground px-6 py-3 rounded-lg font-semibold transition-[var(--transition-spring)] hover:scale-105 active:scale-95;
+  }
+  
+  .field-tile {
+    @apply relative w-8 h-8 rounded transition-[var(--transition-smooth)] hover:scale-110;
+  }
+  
+  .field-empty {
+    @apply bg-gray-200 border-2 border-dashed border-gray-400;
+  }
+  
+  .field-soil {
+    @apply bg-[hsl(var(--soil-brown))];
+  }
+  
+  .field-planted {
+    @apply bg-[hsl(var(--crop-green))];
+  }
+  
+  .field-watered {
+    @apply bg-[hsl(var(--water-blue))] animate-pulse;
+  }
+}
